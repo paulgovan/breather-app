@@ -36,8 +36,6 @@
     <a class="skip" href="#main">Skip to content</a>
     <header class="bar">
       <a class="name" href="./"><img src="./assets/app-icon.png" alt="" width="38" height="38" />Breather</a>
-      <a class="wide" href="./#patterns-list">Patterns</a>
-      <a class="wide" href="./#sessions">Sessions</a>
       <a href="./support.html">Support</a>
       <a href="./privacy.html">Privacy</a>
     </header>
@@ -45,10 +43,7 @@
     <main id="main">
       <section class="hero">
         <h1>Guided breathing.</h1>
-        <p class="lead">
-          For a quiet few minutes, any time of day. Breather shows you when to breathe in, hold,
-          and breathe out. Try one now.
-        </p>
+        <p class="lead">For a quiet few minutes, any time of day.</p>
         <a class="badge" href="https://apps.apple.com/us/app/breather-take-a-breather/id6759631968"><img src="./assets/app-store-badge.svg" alt="Download Breather on the App Store" width="168" height="56" /></a>
 
         <div class="breath">
@@ -60,19 +55,11 @@
             <button type="button" data-p="Calm" aria-pressed="true">Calm</button>
             <button type="button" data-p="Balance" aria-pressed="false">Balance</button>
             <button type="button" data-p="Sleep" aria-pressed="false">Sleep</button>
-            <button type="button" data-p="Resonate" aria-pressed="false">Resonate</button>
-            <button type="button" data-p="Tune" aria-pressed="false">Tune</button>
             <button type="button" data-p="Energize" aria-pressed="false">Energize</button>
-            <button type="button" data-p="Power" aria-pressed="false">Power</button>
-          </div>
-          <div class="set" id="voices" role="group" aria-label="Voice">
-            <button type="button" data-v="" aria-pressed="true">No voice</button>
-            <button type="button" data-v="bella" aria-pressed="false">Bella</button>
-            <button type="button" data-v="george" aria-pressed="false">George</button>
           </div>
           <div class="set"><button type="button" id="play">Pause</button></div>
         </div>
-        <p class="count">Follow along. Pick another pattern whenever you like.</p>
+        <p class="count">Follow along, or pick another.</p>
       </section>
 
       <section class="strip-wrap" aria-label="What's in the app">
@@ -81,27 +68,27 @@
           <ul>
           <li>
             <h2>Make it<br />yours.</h2>
-            <p>Four looks, two voices.<br />Rain, ocean, forest, or wind.</p>
+            <p>Pick a look<br />and a sound you like.</p>
             <div class="phone"><img src="./assets/screens/make-it-yours.webp" alt="A session with the Ring look, counting down a breath out" width="640" height="1391" loading="lazy" /></div>
           </li>
           <li>
             <h2>Close<br />your eyes.</h2>
-            <p>A voice or gentle taps<br />can guide you.</p>
+            <p>You don't have to<br />watch the screen.</p>
             <div class="phone"><img src="./assets/screens/close-your-eyes.webp" alt="A session with the Glow look, breathing out" width="640" height="1391" loading="lazy" /></div>
           </li>
           <li>
             <h2>Press start<br />once.</h2>
-            <p>Guided sessions move you from one pattern to the next.</p>
+            <p>Guided sessions<br />take it from there.</p>
             <div class="phone"><img src="./assets/screens/press-start-once.webp" alt="The Morning Boost guided session: Balance, Energize, then Power" width="640" height="1391" loading="lazy" /></div>
           </li>
           <li>
             <h2>Hum<br />it out.</h2>
-            <p>Breathe in for four.<br />Hum for eight.</p>
+            <p>Yes, really.<br />Try it once.</p>
             <div class="phone"><img src="./assets/screens/hum-it-out.webp" alt="The Tune pattern with the Fill look, emptying during a hum" width="640" height="1391" loading="lazy" /></div>
           </li>
           <li>
             <h2>See it<br />add up.</h2>
-            <p>Streaks, minutes, and trends.<br />No account needed.</p>
+            <p>A few minutes here,<br />a few minutes there.</p>
             <div class="phone"><img src="./assets/screens/see-it-add-up.webp" alt="The Track tab with sessions, minutes, streak and a 30-day chart" width="640" height="1391" loading="lazy" /></div>
           </li>
           </ul>
@@ -112,94 +99,10 @@
         </div>
       </section>
 
-      <section class="part" id="patterns-list">
-        <h2>Seven patterns.</h2>
-        <p>One breath of each, drawn to the same clock. The longest takes 19 seconds, the quickest takes 4.</p>
-        <ul class="rows">
-          <li>
-            <div><h3>Calm</h3><p>In 4, hold 4, out 6. A longer breath out.</p></div>
-            <svg data-pattern="Calm" role="img" aria-label="The shape of one Calm breath, 14 seconds long"></svg>
-            <button type="button" data-try="Calm" aria-label="Try Calm">Try it</button>
-          </li>
-          <li>
-            <div><h3>Balance</h3><p>Four equal sides of 4. Also called box breathing.</p></div>
-            <svg data-pattern="Balance" role="img" aria-label="The shape of one Balance breath, 16 seconds long"></svg>
-            <button type="button" data-try="Balance" aria-label="Try Balance">Try it</button>
-          </li>
-          <li>
-            <div><h3>Sleep</h3><p>In 4, hold 7, out 8. Also called <span>4-7-8.</span></p></div>
-            <svg data-pattern="Sleep" role="img" aria-label="The shape of one Sleep breath, 19 seconds long"></svg>
-            <button type="button" data-try="Sleep" aria-label="Try Sleep">Try it</button>
-          </li>
-          <li>
-            <div><h3>Resonate</h3><p>In 5, out 5. Also called coherent breathing.</p></div>
-            <svg data-pattern="Resonate" role="img" aria-label="The shape of one Resonate breath, 10 seconds long"></svg>
-            <button type="button" data-try="Resonate" aria-label="Try Resonate">Try it</button>
-          </li>
-          <li>
-            <div><h3>Tune</h3><p>In 4, then hum for 8.</p></div>
-            <svg data-pattern="Tune" role="img" aria-label="The shape of one Tune breath, 12 seconds long"></svg>
-            <button type="button" data-try="Tune" aria-label="Try Tune">Try it</button>
-          </li>
-          <li>
-            <div><h3>Energize</h3><p>In 6, out 2. A long breath in, a quick one out.</p></div>
-            <svg data-pattern="Energize" role="img" aria-label="The shape of one Energize breath, 8 seconds long"></svg>
-            <button type="button" data-try="Energize" aria-label="Try Energize">Try it</button>
-          </li>
-          <li>
-            <div><h3>Power</h3><p>In 2, out 2. Quick and even.</p></div>
-            <svg data-pattern="Power" role="img" aria-label="The shape of one Power breath, 4 seconds long"></svg>
-            <button type="button" data-try="Power" aria-label="Try Power">Try it</button>
-          </li>
-        </ul>
-      </section>
-
-      <section class="part" id="sessions">
-        <h2>Or press start once.</h2>
-        <p>Guided sessions string the patterns together, so you don't have to choose. These are all the breaths in each one.</p>
-        <ul class="rows sessions">
-          <li>
-            <div><h3>Morning Boost</h3><p>Balance, Energize, then Power</p></div>
-            <svg data-session="Balance:3,Energize:6,Power:8" role="img" aria-label="All 17 breaths of Morning Boost"></svg>
-            <b>3 min</b>
-          </li>
-          <li>
-            <div><h3>Wind Down</h3><p>Calm, then Sleep</p></div>
-            <svg data-session="Calm:6,Sleep:12" role="img" aria-label="All 18 breaths of Wind Down"></svg>
-            <b>6 min</b>
-          </li>
-          <li>
-            <div><h3>Deep Focus</h3><p>Balance, Resonate, then Balance</p></div>
-            <svg data-session="Balance:4,Resonate:10,Balance:4" role="img" aria-label="All 18 breaths of Deep Focus"></svg>
-            <b>4 min</b>
-          </li>
-          <li>
-            <div><h3>Voice Warm-Up</h3><p>Calm, then Tune</p></div>
-            <svg data-session="Calm:4,Tune:14" role="img" aria-label="All 18 breaths of Voice Warm-Up"></svg>
-            <b>4 min</b>
-          </li>
-          <li>
-            <div><h3>Stress Relief</h3><p>Balance, Calm, then Sleep</p></div>
-            <svg data-session="Balance:6,Calm:10,Sleep:8" role="img" aria-label="All 24 breaths of Stress Relief"></svg>
-            <b>7 min</b>
-          </li>
-          <li>
-            <div><h3>Full Reset</h3><p>Balance, Calm, Resonate, then Calm</p></div>
-            <svg data-session="Balance:6,Calm:10,Resonate:8,Calm:4" role="img" aria-label="All 28 breaths of Full Reset"></svg>
-            <b>7 min</b>
-          </li>
-          <li>
-            <div><h3>Vocal Power</h3><p>Resonate, then Tune</p></div>
-            <svg data-session="Resonate:6,Tune:20" role="img" aria-label="All 26 breaths of Vocal Power"></svg>
-            <b>5 min</b>
-          </li>
-        </ul>
-      </section>
-
       <section class="room">
         <div>
           <h2>Let the room in.</h2>
-          <p>Breather is on iPhone, iPad, and Apple Vision Pro, where an optional glass background picks up the light around you.</p>
+          <p>On iPhone, iPad, and Apple Vision Pro.</p>
         </div>
         <img src="./assets/screens/vision-pro-2000.webp" srcset="./assets/screens/vision-pro-1000.webp 1000w, ./assets/screens/vision-pro-2000.webp 2000w" sizes="100vw" alt="Breather on Apple Vision Pro, with a see-through window in a living room" width="2000" height="1125" loading="lazy" />
       </section>
@@ -209,22 +112,22 @@
         <div class="facts">
           <div>
             <h3>It works offline</h3>
-            <p>The patterns, the voices, and the nature sounds are all in the app.</p>
+            <p>Everything is in the app, so you can use it anywhere.</p>
           </div>
           <div>
             <h3>We never see your progress</h3>
-            <p>Breather has no servers of its own. The <a href="./privacy.html">privacy policy</a> says exactly what is saved, and where.</p>
+            <p>Breather has no servers of its own. Here is the <a href="./privacy.html">privacy policy</a>.</p>
           </div>
           <div>
             <h3>Apple Health, if you like</h3>
-            <p>Turn it on, and your sessions are saved there as Mindful Minutes.</p>
+            <p>Your sessions can count as Mindful Minutes.</p>
           </div>
         </div>
       </section>
 
       <section class="part">
         <h2>Curious about your breath?</h2>
-        <p>Short articles in the app cover posture, rhythm, and building a habit. Here is some reading and watching to start with.</p>
+        <p>Some reading and watching to start with.</p>
         <div class="facts">
           <div>
             <h3>Six breaths a minute</h3>

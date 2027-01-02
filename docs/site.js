@@ -4,14 +4,12 @@
     Calm: [["In", 4], ["Hold", 4], ["Out", 6]],
     Balance: [["In", 4], ["Hold", 4], ["Out", 4], ["Hold", 4]],
     Sleep: [["In", 4], ["Hold", 7], ["Out", 8]],
-    Resonate: [["In", 5], ["Out", 5]],
     Tune: [["In", 4], ["Hum", 8]],
     Energize: [["In", 6], ["Out", 2]],
     Power: [["In", 2], ["Out", 2]],
   };
   const CUES = { In: "Breathe in", Hold: "Hold", Out: "Let it go", Hum: "Hum" };
-  const CLIPS = { In: ["breathe-in", "in"], Hold: ["hold", "hold"], Out: ["let-it-go", "out"], Hum: ["hum", "hum"] };
-  const BLUE = "#3b82f6", PURPLE = "#8b5cf6", SOFT = "#b4bdd6", NAVY = "#050a15";
+  const BLUE = "#3b82f6", PURPLE = "#8b5cf6", NAVY = "#050a15";
   const FONT = '"Avenir Next", Avenir, "Nunito Sans", "Segoe UI", Roboto, system-ui, sans-serif';
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -43,14 +41,6 @@
     }
   }
 
-  const points = (phases, width, height, pad, x0 = 0) => {
-    const T = total(phases), n = Math.ceil(Math.max(60, width / 2.5)), out = [];
-    for (let k = 0; k <= n; k++) {
-      const y = height - pad - (height - 2 * pad) * at(phases, (k / n) * T).level;
-      out.push(`${(x0 + (k / n) * width).toFixed(1)},${y.toFixed(1)}`);
-    }
-    return out.join(" ");
-  };
   let ids = 0;
   const line = (pts, width, stops, w) => {
     const id = `g${ids++}`;
@@ -58,25 +48,6 @@
       .map((c, i) => `<stop offset="${i / (stops.length - 1)}" stop-color="${c}"/>`)
       .join("")}</linearGradient></defs><polyline fill="none" stroke="url(#${id})" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>`;
   };
-
-  /* Rows: one breath of each pattern on a shared clock, and every breath of each session */
-  function drawRows() {
-    for (const svg of $$("[data-pattern]")) {
-      const W = svg.clientWidth, H = svg.clientHeight, phases = PATTERNS[svg.dataset.pattern], w = (W * total(phases)) / 19;
-      svg.innerHTML = line(points(phases, w - 8, H, 5, 4), W, [BLUE, PURPLE], 6);
-    }
-    for (const svg of $$("[data-session]")) {
-      const W = svg.clientWidth, H = svg.clientHeight, pts = [];
-      const steps = svg.dataset.session.split(",").map((s) => s.split(":"));
-      const T = steps.reduce((sum, [p, n]) => sum + total(PATTERNS[p]) * n, 0);
-      let t = 0;
-      for (const [p, n] of steps) {
-        const one = PATTERNS[p], d = total(one), w = (d / T) * (W - 4);
-        for (let k = 0; k < +n; k++, t += d) pts.push(points(one, w, H, 3, 2 + (t / T) * (W - 4)));
-      }
-      svg.innerHTML = line(pts.join(" "), W, [BLUE, PURPLE], W < 500 ? 2 : 3);
-    }
-  }
 
   /* The strip: one line across every panel */
   const STRIP = [
@@ -88,19 +59,14 @@
   ];
   const DOTS = [9.3, 14.4, null, 7.2, null];
   function drawStrip() {
-    const strip = $(".strip"), svg = $(":scope > svg", strip), items = $$("li", strip), H = 130;
+    const strip = $(".strip"), svg = $(":scope > svg", strip), items = $$("li", strip), H = 104;
     const left = items[0].offsetLeft, w = items[0].offsetWidth, W = left + w * items.length + parseFloat(getComputedStyle(strip).paddingLeft);
-    const Y = (level) => H - 42 - (H - 54) * level;
+    const Y = (level) => H - 16 - (H - 28) * level;
     let pts = `-10,${Y(0)} ${left},${Y(0)} `, extra = "";
     STRIP.forEach((phases, i) => {
       const x0 = left + i * w, T = total(phases), n = 400;
       for (let k = 0; k <= n; k++) pts += `${(x0 + (k / n) * w).toFixed(1)},${Y(at(phases, (k / n) * T).level).toFixed(1)} `;
       if (DOTS[i] === null) return;
-      let t = 0;
-      for (const [name, d] of phases) {
-        extra += `<text x="${x0 + ((t + d / 2) / T) * w}" y="${H - 8}" text-anchor="middle" fill="${SOFT}" font-size="14" font-weight="600">${name} ${d}</text>`;
-        t += d;
-      }
       extra += `<circle cx="${x0 + (DOTS[i] / T) * w}" cy="${Y(at(phases, DOTS[i]).level)}" r="11" fill="#fff"/>`;
     });
     pts += `${W},${Y(0)}`;
@@ -113,7 +79,7 @@
   const canvas = $(".breath canvas"), ctx = canvas.getContext("2d"), cue = $(".cue"), count = $(".count");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const GLOW = 90, RISE = 60; // room under and over the line for the glow to fade out
-  let pattern = "Calm", voice = "", clock = 0, last = 0, playing = !still.matches, visible = true, said = "", sound = null, W = 0, H = 0;
+  let pattern = "Calm", clock = 0, last = 0, playing = !still.matches, visible = true, said = "", W = 0, H = 0;
 
   function say(state, round) {
     const key = `${round}-${state.i}`;
@@ -121,12 +87,8 @@
     said = key;
     cue.textContent = CUES[state.name];
     count.textContent = round === 0
-      ? "Follow along. Pick another pattern whenever you like."
+      ? "Follow along, or pick another."
       : round === 1 ? "That's one breath." : `That's ${round} breaths. Stay as long as you like.`;
-    if (!voice || !playing) return;
-    sound?.pause();
-    sound = new Audio(`./assets/voice/${voice}-${CLIPS[state.name][round ? 1 : 0]}.mp3`);
-    sound.play().catch(() => {});
   }
 
   function draw() {
@@ -134,7 +96,7 @@
     say(state, Math.floor(clock / T));
     if (!visible) return;
     const calm = still.matches, small = W < 600, speed = calm ? Math.min(W * 0.8, 760) / T : small ? 46 : 84;
-    const top = 92 + RISE, rest = H - 62 - GLOW, Y = (l) => rest - (rest - top) * l, mid = W / 2;
+    const top = 92 + RISE, rest = H - 36 - GLOW, Y = (l) => rest - (rest - top) * l, mid = W / 2;
     // With reduced motion the line stands still and shows one whole breath.
     const now = calm ? T / 2 : clock;
     ctx.clearRect(0, 0, W, H);
@@ -156,18 +118,8 @@
     if (calm) stroke(mid - (T * speed) / 2, mid + (T * speed) / 2, 1);
     else { stroke(-10, mid, 1); stroke(mid, W + 10, 0.5); }
     ctx.globalAlpha = 1;
-    ctx.fillStyle = SOFT;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = `600 15px ${FONT}`;
-    const first = calm ? 0 : Math.floor((now - mid / speed) / T) - 1, end = calm ? 0 : Math.ceil((now + mid / speed) / T);
-    for (let r = first; r <= end; r++) {
-      let t = r * T;
-      for (const [name, d] of phases) {
-        ctx.fillText(`${name} ${d}`, mid + (t + d / 2 - now) * speed, rest + 42);
-        t += d;
-      }
-    }
     const x = calm ? mid + ((clock % T) - T / 2) * speed : mid, y = Y(state.level), r = calm ? 22 : 18 + 26 * state.level;
     const glow = ctx.createRadialGradient(mid, y, 0, mid, y, 150);
     glow.addColorStop(0, "rgba(139,92,246,.34)");
@@ -199,8 +151,7 @@
     playing = on;
     const b = $("#play");
     b.textContent = on ? "Pause" : "Start";
-    if (!on) sound?.pause();
-    else { last = performance.now(); requestAnimationFrame(frame); }
+    if (on) { last = performance.now(); requestAnimationFrame(frame); }
   }
   function restart() {
     clock = 0;
@@ -215,18 +166,7 @@
     press($("#patterns"), target);
     restart();
   });
-  $("#voices").addEventListener("click", ({ target }) => {
-    if (target.dataset.v === undefined) return;
-    voice = target.dataset.v;
-    press($("#voices"), target);
-    sound?.pause();
-    if (voice) restart();
-  });
   $("#play").addEventListener("click", () => play(!playing));
-  for (const b of $$("[data-try]")) b.addEventListener("click", () => {
-    $(`[data-p="${b.dataset.try}"]`).click();
-    $(".breath").scrollIntoView({ block: "center" });
-  });
   const strip = $(".strip");
   $$(".arrows button").forEach((b, i) => b.addEventListener("click", () =>
     strip.scrollBy({ left: (i ? 1 : -1) * $("li", strip).offsetWidth, behavior: still.matches ? "auto" : "smooth" })));
@@ -238,7 +178,6 @@
     canvas.width = W * dpr;
     canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawRows();
     drawStrip();
     draw();
   }

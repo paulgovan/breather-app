@@ -63,7 +63,7 @@ footer p + p { margin-top: 12px; }
 .lead { margin: 22px auto 26px; max-width: 34em; color: var(--soft); font-size: clamp(18px, 1.7vw, 22px); line-height: 1.45; }
 
 .breath { position: relative; margin-top: 30px; }
-.breath canvas { display: block; width: 100%; height: 470px; position: relative; top: -60px; margin-bottom: -150px; pointer-events: none; }
+.breath canvas { display: block; width: 100%; height: 444px; position: relative; top: -60px; margin-bottom: -150px; pointer-events: none; }
 .cue { position: absolute; z-index: 1; inset: 0 0 auto; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 40px; pointer-events: none; }
 
 .tools { position: relative; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 36px; padding: 6px 24px 0; }
@@ -83,31 +83,21 @@ footer p + p { margin-top: 12px; }
 .strip ul { display: contents; }
 .strip::-webkit-scrollbar { display: none; }
 .strip > svg { position: absolute; left: 0; top: 196px; max-width: none; pointer-events: none; }
-.strip li { position: relative; flex: 0 0 min(80vw, 372px); scroll-snap-align: start; height: 800px; overflow: hidden; }
+.strip li { position: relative; flex: 0 0 min(80vw, 372px); scroll-snap-align: start; height: 774px; overflow: hidden; }
 .strip li:last-child { flex-basis: calc(min(80vw, 372px) + var(--gutter)); }
 .strip h2 { font-size: 46px; line-height: 0.96; letter-spacing: -0.035em; height: 90px; }
 .strip p { margin-top: 12px; padding-right: 48px; height: 56px; color: var(--soft); font-size: 18px; line-height: 1.32; }
-.phone { position: absolute; top: 348px; left: 2px; width: min(74vw, 308px); padding: 8px; background: #05070d; border-radius: 52px; box-shadow: 0 0 0 2px #3a4160; }
+.phone { position: absolute; top: 322px; left: 2px; width: min(74vw, 308px); padding: 8px; background: #05070d; border-radius: 52px; box-shadow: 0 0 0 2px #3a4160; }
 .phone img { width: 100%; height: auto; border-radius: 44px; }
 .arrows { display: flex; justify-content: flex-end; gap: 8px; padding: 0 var(--gutter); }
 .arrows button { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #1a2138; transition: background-color 0.2s; }
 .arrows button:hover { background: var(--purple); }
 .arrows svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Breaths drawn to scale */
+/* Sections */
 
 section.part { padding: clamp(80px, 11vw, 148px) var(--gutter) 0; }
 .part > p { max-width: 36em; margin-top: 18px; color: var(--soft); font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; }
-.rows { margin-top: 44px; }
-.rows li { display: grid; grid-template-columns: 270px minmax(0, 1fr) 78px; align-items: center; gap: 8px 36px; border-top: 1px solid var(--rule); padding: 20px 0; }
-.rows li:last-child { border-bottom: 1px solid var(--rule); }
-.rows p { margin-top: 5px; color: var(--soft); font-size: 16px; line-height: 1.4; }
-.rows svg { width: 100%; height: 66px; overflow: visible; }
-.rows button { min-height: 44px; padding: 8px 18px; border-radius: 22px; background: #1a2138; font-size: 16px; font-weight: 600; transition: background-color 0.2s; }
-.rows button:hover { background: var(--purple); }
-.rows b { text-align: right; font-size: 20px; letter-spacing: -0.02em; white-space: nowrap; }
-.sessions svg { height: 46px; }
-.rows span { white-space: nowrap; }
 
 /* Vision Pro */
 
@@ -151,16 +141,12 @@ section.part { padding: clamp(80px, 11vw, 148px) var(--gutter) 0; }
 
 @media (max-width: 760px) {
   .bar { gap: 20px; }
-  .bar .wide { display: none; }
   .badge img { width: 156px; height: 52px; }
   .breath { margin-top: 22px; }
-  .breath canvas { height: 414px; }
+  .breath canvas { height: 388px; }
   .tools { gap: 10px; padding-inline: 12px; }
   .set button { padding-inline: 13px; }
   .strip h2 { font-size: 42px; height: 84px; }
-  .rows li { grid-template-columns: minmax(0, 1fr) auto; }
-  .rows svg { grid-column: 1 / -1; grid-row: 2; height: 52px; }
-  .sessions svg { height: 38px; }
   .facts { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .room img { height: 300px; }
 }
