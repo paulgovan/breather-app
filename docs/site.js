@@ -112,7 +112,7 @@
   /* The hero: a breath to follow */
   const canvas = $(".breath canvas"), ctx = canvas.getContext("2d"), cue = $(".cue"), count = $(".count");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const GLOW = 90; // room under the line for the glow to fade out
+  const GLOW = 90, RISE = 60; // room under and over the line for the glow to fade out
   let pattern = "Calm", voice = "", clock = 0, last = 0, playing = !still.matches, visible = true, said = "", sound = null, W = 0, H = 0;
 
   function say(state, round) {
@@ -134,7 +134,7 @@
     say(state, Math.floor(clock / T));
     if (!visible) return;
     const calm = still.matches, small = W < 600, speed = calm ? Math.min(W * 0.8, 760) / T : small ? 46 : 84;
-    const top = 92, rest = H - 62 - GLOW, Y = (l) => rest - (rest - top) * l, mid = W / 2;
+    const top = 92 + RISE, rest = H - 62 - GLOW, Y = (l) => rest - (rest - top) * l, mid = W / 2;
     // With reduced motion the line stands still and shows one whole breath.
     const now = calm ? T / 2 : clock;
     ctx.clearRect(0, 0, W, H);
