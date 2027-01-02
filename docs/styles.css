@@ -63,8 +63,8 @@ footer p + p { margin-top: 12px; }
 .lead { margin: 22px auto 26px; max-width: 34em; color: var(--soft); font-size: clamp(18px, 1.7vw, 22px); line-height: 1.45; }
 
 .breath { position: relative; margin-top: 30px; }
-.breath canvas { display: block; width: 100%; height: 410px; margin-bottom: -90px; }
-.cue { position: absolute; inset: 0 0 auto; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 40px; pointer-events: none; }
+.breath canvas { display: block; width: 100%; height: 470px; position: relative; top: -60px; margin-bottom: -150px; pointer-events: none; }
+.cue { position: absolute; z-index: 1; inset: 0 0 auto; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 40px; pointer-events: none; }
 
 .tools { position: relative; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 36px; padding: 6px 24px 0; }
 .set { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; border: 0; padding: 0; }
@@ -154,7 +154,7 @@ section.part { padding: clamp(80px, 11vw, 148px) var(--gutter) 0; }
   .bar .wide { display: none; }
   .badge img { width: 156px; height: 52px; }
   .breath { margin-top: 22px; }
-  .breath canvas { height: 354px; }
+  .breath canvas { height: 414px; }
   .tools { gap: 10px; padding-inline: 12px; }
   .set button { padding-inline: 13px; }
   .strip h2 { font-size: 42px; height: 84px; }
